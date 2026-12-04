@@ -1,0 +1,27 @@
+@startdot
+graph LinearScalingStep {
+    graph [rankdir=LR, bgcolor=white, pad=0.15, ranksep=0.50];
+    node [shape=plain, fontname="Arial", fontsize=14, fontcolor="#172B42"];
+    edge [fontname="Arial", fontsize=12, penwidth=2];
+
+    current [label=<
+        <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" COLOR="#55697E">
+            <TR><TD BGCOLOR="#E8F0FA"><B>Кластер C<SUB>i</SUB></B></TD></TR>
+            <TR><TD PORT="hub">Вузол 1</TD></TR>
+            <TR><TD PORT="out">Вузол 5</TD></TR>
+        </TABLE>
+    >];
+    next [label=<
+        <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" COLOR="#55697E">
+            <TR><TD BGCOLOR="#E8F0FA"><B>Кластер C<SUB>i+1</SUB></B></TD></TR>
+            <TR><TD PORT="hub">Вузол 1</TD></TR>
+            <TR><TD PORT="in">Вузол 2</TD></TR>
+        </TABLE>
+    >];
+
+    current:hub:e -- next:hub:w [style=dashed, color="#A45220", fontcolor="#8B441A",
+                                 label="якщо i — просте число"];
+    current:out:e -- next:in:w [color="#315F8C", fontcolor="#315F8C",
+                                label="для кожної сусідньої пари"];
+}
+@enddot

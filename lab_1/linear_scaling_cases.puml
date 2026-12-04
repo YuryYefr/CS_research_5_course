@@ -1,0 +1,67 @@
+@startdot
+graph LinearScalingCases {
+    graph [layout=neato, bgcolor=white, pad=0.16, outputorder=edgesfirst, splines=true];
+    node [shape=box, fixedsize=true, width=0.54, height=0.32, style="rounded,filled",
+          fillcolor="#E8F0FA", color="#55697E", fontcolor="#172B42",
+          fontname="Arial", fontsize=12];
+    edge [color="#315F8C", penwidth=1.7];
+
+    title10 [pos="3.33,2.94!", shape=plain, fixedsize=false, style="", fontsize=14,
+             label="10 кластерів (90 процесорів)"];
+    a1 [label="1", pos="0,2.54!"];
+    a2 [label="2", pos="0.74,2.54!"];
+    a3 [label="3", pos="1.48,2.54!"];
+    a4 [label="4", pos="2.22,2.54!"];
+    a5 [label="5", pos="2.96,2.54!"];
+    a6 [label="6", pos="3.70,2.54!"];
+    a7 [label="7", pos="4.44,2.54!"];
+    a8 [label="8", pos="5.18,2.54!"];
+    a9 [label="9", pos="5.92,2.54!"];
+    a10 [label="10", pos="6.66,2.54!"];
+
+    a1 -- a2 -- a3 -- a4 -- a5 -- a6 -- a7 -- a8 -- a9 -- a10;
+    a2:n -- a3:n [style=dashed, color="#A45220"];
+    a3:n -- a4:n [style=dashed, color="#A45220"];
+    a5:n -- a6:n [style=dashed, color="#A45220"];
+    a7:n -- a8:n [style=dashed, color="#A45220"];
+
+    title50 [pos="3.33,1.67!", shape=plain, fixedsize=false, style="", fontsize=14,
+             label="50 кластерів (450 процесорів)"];
+    b1 [label="1", pos="0,1.27!"];
+    b2 [label="2", pos="0.74,1.27!"];
+    b3 [label="3", pos="1.48,1.27!"];
+    b4 [label="4", pos="2.22,1.27!"];
+    b_gap [label="…", pos="2.96,1.27!", shape=plain, fixedsize=false, style=""];
+    b46 [label="46", pos="3.70,1.27!"];
+    b47 [label="47", pos="4.44,1.27!"];
+    b48 [label="48", pos="5.18,1.27!"];
+    b49 [label="49", pos="5.92,1.27!"];
+    b50 [label="50", pos="6.66,1.27!"];
+
+    b1 -- b2 -- b3 -- b4;
+    b46 -- b47 -- b48 -- b49 -- b50;
+    b2:n -- b3:n [style=dashed, color="#A45220"];
+    b3:n -- b4:n [style=dashed, color="#A45220"];
+    b47:n -- b48:n [style=dashed, color="#A45220"];
+
+    title111 [pos="3.33,0.40!", shape=plain, fixedsize=false, style="", fontsize=14,
+              label="111 кластерів (999 процесорів)"];
+    c1 [label="1", pos="0,0!"];
+    c2 [label="2", pos="0.74,0!"];
+    c3 [label="3", pos="1.48,0!"];
+    c4 [label="4", pos="2.22,0!"];
+    c_gap [label="…", pos="2.96,0!", shape=plain, fixedsize=false, style=""];
+    c107 [label="107", pos="3.70,0!"];
+    c108 [label="108", pos="4.44,0!"];
+    c109 [label="109", pos="5.18,0!"];
+    c110 [label="110", pos="5.92,0!"];
+    c111 [label="111", pos="6.66,0!"];
+
+    c1 -- c2 -- c3 -- c4;
+    c107 -- c108 -- c109 -- c110 -- c111;
+    c2:n -- c3:n [style=dashed, color="#A45220"];
+    c3:n -- c4:n [style=dashed, color="#A45220"];
+    c107:n -- c108:n [style=dashed, color="#A45220"];
+    c109:n -- c110:n [style=dashed, color="#A45220"];
+}
+@enddot
