@@ -1,9 +1,9 @@
 """Виміряти характеристики двовимірної решітки з кластерів № 21."""
 
 from argparse import ArgumentParser
-from collections import deque
 from math import isqrt
 
+from helpers import shortest_path_metrics
 
 GRID_SIZES = ((3, 3), (7, 7), (10, 11))
 MAX_NODES = 1000
@@ -71,29 +71,6 @@ def build_topology(rows: int, columns: int, *, shortcuts: bool = True) -> Adjace
                     add_edge((row, upper, CENTER), (row + 2, lower, CENTER))
 
     return graph
-
-
-def shortest_path_metrics(graph: Adjacency) -> tuple[int, float]:
-    """Повернути діаметр і середню відстань між різними вузлами в ребрах."""
-    diameter = 0
-    distance_sum = 0
-
-    for source in graph:
-        distances = {source: 0}
-        queue = deque([source])
-        while queue:
-            node = queue.popleft()
-            for neighbor in graph[node]:
-                if neighbor not in distances:
-                    distances[neighbor] = distances[node] + 1
-                    queue.append(neighbor)
-
-        diameter = max(diameter, max(distances.values()))
-        distance_sum += sum(distances.values())
-
-    # Пошук у ширину з кожного вузла враховує кожну пару у двох напрямках.
-    node_count = len(graph)
-    return diameter, distance_sum / (node_count * (node_count - 1))
 
 
 def main() -> None:
