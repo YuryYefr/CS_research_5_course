@@ -1,0 +1,35 @@
+@startdot
+digraph TreeScalingStep {
+    graph [rankdir=LR, bgcolor=white, pad=0.15, ranksep=0.53, nodesep=0.28];
+    node [shape=plain, fontname="Arial", fontsize=14, fontcolor="#172B42"];
+    edge [dir=none, fontname="Arial", fontsize=12, penwidth=2];
+
+    regular_parent [label=<
+        <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" COLOR="#55697E">
+            <TR><TD BGCOLOR="#E8F0FA"><B>Кластер C<SUB>i // 2</SUB></B></TD></TR>
+            <TR><TD PORT="out">Процесор 4</TD></TR>
+        </TABLE>
+    >];
+    irregular_parent [label=<
+        <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" COLOR="#55697E">
+            <TR><TD BGCOLOR="#E8F0FA"><B>Кластер C<SUB>i // 4</SUB></B></TD></TR>
+            <TR><TD PORT="out">Процесор 5</TD></TR>
+        </TABLE>
+    >];
+    child [label=<
+        <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" COLOR="#55697E">
+            <TR><TD BGCOLOR="#E8F0FA"><B>Кластер C<SUB>i</SUB></B></TD></TR>
+            <TR><TD PORT="regular">Процесор 1</TD></TR>
+            <TR><TD PORT="irregular">Процесор 8</TD></TR>
+        </TABLE>
+    >];
+
+    { rank=same; regular_parent; irregular_parent; }
+
+    regular_parent:out:e -> child:regular:w [color="#315F8C", fontcolor="#315F8C",
+                                            label="i = 2, i = 3 або i складене"];
+    irregular_parent:out:e -> child:irregular:w [style=dashed, color="#A45220",
+                                                fontcolor="#8B441A",
+                                                label="i ≥ 5 та i просте"];
+}
+@enddot

@@ -1,0 +1,51 @@
+@startdot
+graph TreeScalingCases {
+    graph [layout=neato, bgcolor=white, pad=0.16, outputorder=edgesfirst, splines=line];
+    node [shape=box, fixedsize=true, width=0.55, height=0.31, style="rounded,filled",
+          fillcolor="#E8F0FA", color="#55697E", fontcolor="#172B42",
+          fontname="Arial", fontsize=12];
+    edge [color="#315F8C", penwidth=1.7];
+
+    title10 [pos="3.17,4.80!", shape=plain, fixedsize=false, style="", fontsize=14,
+             label="10 кластерів (80 процесорів)"];
+    a1 [label="1", pos="3.17,4.40!"];
+    a2 [label="2", pos="0.84,3.65!"];
+    a3 [label="3", pos="2.39,3.65!"];
+    a4 [label="4", pos="0.84,2.95!"];
+    a5 [label="5", pos="3.95,3.65!"];
+    a6 [label="6", pos="2.39,2.95!"];
+    a7 [label="7", pos="5.50,3.65!"];
+    a8 [label="8", pos="0.40,2.25!"];
+    a9 [label="9", pos="1.28,2.25!"];
+    a10 [label="10", pos="3.95,2.95!"];
+
+    a1 -- {a2 a3};
+    a2 -- a4 -- {a8 a9};
+    a3 -- a6;
+    a5 -- a10;
+    a1 -- {a5 a7} [style=dashed, color="#A45220"];
+
+    // Each branch label gives its first cluster and its total size, including that cluster.
+    title50 [pos="1.59,1.57!", shape=plain, fixedsize=false, style="", fontsize=14,
+             label="50 кластерів (400 процесорів)"];
+    b1 [label="1", pos="1.59,1.17!"];
+    b2 [label="2\n21 кл.", pos="0.39,0.43!", width=0.65, height=0.48];
+    b3 [label="3\n11 кл.", pos="1.19,0.43!", width=0.65, height=0.48];
+    b5 [label="5\n10 кл.", pos="1.99,0.43!", width=0.65, height=0.48];
+    b7 [label="7\n7 кл.", pos="2.79,0.43!", width=0.65, height=0.48];
+
+    b1 -- {b2 b3};
+    b1 -- {b5 b7} [style=dashed, color="#A45220"];
+
+    title125 [pos="4.89,1.57!", shape=plain, fixedsize=false, style="", fontsize=14,
+              label="125 кластерів (1000 процесорів)"];
+    c1 [label="1", pos="4.89,1.17!"];
+    c2 [label="2\n43 кл.", pos="3.69,0.43!", width=0.65, height=0.48];
+    c3 [label="3\n32 кл.", pos="4.49,0.43!", width=0.65, height=0.48];
+    c5 [label="5\n20 кл.", pos="5.29,0.43!", width=0.65, height=0.48];
+    c7 [label="7\n29 кл.", pos="6.09,0.43!", width=0.65, height=0.48];
+
+    c1 -- {c2 c3};
+    c1 -- {c5 c7} [style=dashed, color="#A45220"];
+}
+@enddot
