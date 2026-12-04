@@ -1,0 +1,62 @@
+@startdot
+graph LatticeLinkRules {
+    graph [layout=neato, bgcolor=white, pad=0.15, outputorder=edgesfirst, splines=true, esep="+6"];
+    node [fontname="Arial", fontsize=12, fontcolor="#172B42", color="#55697E"];
+    edge [color="#315F8C", fontcolor="#315F8C", fontname="Arial", fontsize=12, penwidth=1.6];
+
+    regular [label="Регулярні зв’язки", pos="0.82,0.51!", shape=plain, fontsize=14];
+    node [shape=box, style="rounded,filled", fixedsize=true, width=0.98, height=0.31,
+          fillcolor="#E8F0FA"];
+    r00 [label="C(r, c)", pos="0,0!"];
+    r01 [label="C(r, c+1)", pos="1.64,0!"];
+    r10 [label="C(r+1, c)", pos="0,-1.04!"];
+    r11 [label="C(r+1, c+1)", pos="1.64,-1.04!"];
+
+    r00 -- r01 [label="9–1"];
+    r10 -- r11 [label="9–1"];
+    r00 -- r10 [label="4–2"];
+    r01 -- r11 [label="4–2"];
+
+    odd [label="Непарний рядок r", pos="3.64,0.51!", shape=plain,
+         style="", fixedsize=false, fontsize=14];
+    even [label="Парний рядок r", pos="5.86,0.51!", shape=plain,
+          style="", fixedsize=false, fontsize=14];
+    node [shape=circle, style=filled, width=0.12, height=0.12, label="", fillcolor="#E8F0FA"];
+    o00 [pos="3.12,0!", label="5", width=0.27, fillcolor="#FFF1E5"];
+    o01 [pos="3.64,0!"];
+    o02 [pos="4.16,0!"];
+    o10 [pos="3.12,-0.52!"];
+    o11 [pos="3.64,-0.52!"];
+    o12 [pos="4.16,-0.52!"];
+    o20 [pos="3.12,-1.04!"];
+    o21 [pos="3.64,-1.04!"];
+    o22 [pos="4.16,-1.04!", label="5", width=0.27, fillcolor="#FFF1E5"];
+
+    e00 [pos="5.34,0!"];
+    e01 [pos="5.86,0!"];
+    e02 [pos="6.38,0!", label="5", width=0.27, fillcolor="#FFF1E5"];
+    e10 [pos="5.34,-0.52!"];
+    e11 [pos="5.86,-0.52!"];
+    e12 [pos="6.38,-0.52!"];
+    e20 [pos="5.34,-1.04!", label="5", width=0.27, fillcolor="#FFF1E5"];
+    e21 [pos="5.86,-1.04!"];
+    e22 [pos="6.38,-1.04!"];
+
+    o00 -- o01 -- o02;
+    o10 -- o11 -- o12;
+    o20 -- o21 -- o22;
+    o00 -- o10 -- o20;
+    o01 -- o11 -- o21;
+    o02 -- o12 -- o22;
+
+    e00 -- e01 -- e02;
+    e10 -- e11 -- e12;
+    e20 -- e21 -- e22;
+    e00 -- e10 -- e20;
+    e01 -- e11 -- e21;
+    e02 -- e12 -- e22;
+
+    o00 -- o22 [style=dashed, color="#A45220", penwidth=2];
+    e02 -- e20 [style=dashed, color="#A45220", penwidth=2];
+}
+@enddot

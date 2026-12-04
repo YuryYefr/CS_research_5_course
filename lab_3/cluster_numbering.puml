@@ -1,0 +1,33 @@
+@startdot
+graph ClusterNumbering {
+    graph [layout=neato, bgcolor=white, pad=0.14, outputorder=edgesfirst, splines=line];
+    node [shape=circle, fixedsize=true, width=0.32, style=filled,
+          fillcolor=white, color="#35465B", fontcolor="#172B42",
+          fontname="Arial", fontsize=14, penwidth=1.3];
+    edge [color="#55697E", penwidth=1.3];
+
+    1 [pos="0,0!"];
+    2 [pos="0.85,0.67!"];
+    3 [pos="0.85,0!"];
+    4 [pos="0.85,-0.67!"];
+    5 [pos="1.70,0!", fillcolor="#E8F0FA"];
+    6 [pos="2.55,0.67!"];
+    7 [pos="2.55,0!"];
+    8 [pos="2.55,-0.67!"];
+    9 [pos="3.40,0!"];
+
+    1 -- {2 3 4};
+    2 -- {3 5};
+    3 -- {4 5};
+    4 -- 5;
+    5 -- {6 7 8};
+    6 -- {7 9};
+    7 -- {8 9};
+    8 -- 9;
+
+    // Invisible bends route the single edge 1–9 around the numbered nodes.
+    left_bend [pos="0,-1.00!", shape=point, width=0, height=0, style=invis];
+    right_bend [pos="3.40,-1.00!", shape=point, width=0, height=0, style=invis];
+    1:s -- left_bend -- right_bend -- 9:s;
+}
+@enddot
