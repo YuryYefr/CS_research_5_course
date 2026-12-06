@@ -1,8 +1,7 @@
 """Measure a tree of clusters based on the variant 11 diagram."""
 
 from math import isqrt
-from helpers import shortest_path_metrics
-
+from helpers import shortest_path_metrics, NODE, ADJACENCY
 
 CLUSTER_COUNTS = (10, 50, 125)
 # Number nodes by column, from left to right and from top to bottom.
@@ -20,9 +19,6 @@ CLUSTER_EDGES = (
     (6, 7),
 )
 
-Node = tuple[int, int]  # (cluster number, node number within the cluster)
-Adjacency = dict[Node, list[Node]]
-
 
 def is_prime(number: int) -> bool:
     return number >= 2 and all(
@@ -30,17 +26,17 @@ def is_prime(number: int) -> bool:
     )
 
 
-def build_topology(cluster_count: int) -> tuple[Adjacency, int]:
+def build_topology(cluster_count: int) -> tuple[ADJACENCY, int]:
     """Return the undirected topology and its number of irregular links."""
     if cluster_count < 1:
         raise ValueError("At least one cluster is required")
 
     clusters = range(1, cluster_count + 1)
-    graph: Adjacency = {
+    graph: ADJACENCY = {
         (cluster, node): [] for cluster in clusters for node in CLUSTER_NODES
     }
 
-    def add_edge(first: Node, second: Node) -> None:
+    def add_edge(first: NODE, second: NODE) -> None:
         graph[first].append(second)
         graph[second].append(first)
 
@@ -49,17 +45,15 @@ def build_topology(cluster_count: int) -> tuple[Adjacency, int]:
             add_edge((cluster, first), (cluster, second))
 
     irregular_links = 0
-    for child in range(2, cluster_count + 1):
-        # Each child links once to a lower-numbered cluster, forming a tree.
-        if child >= 5 and is_prime(child):
-            add_edge((child // 4, 5), (child, 8))
+    for child_node in range(2, cluster_count + 1):
+        # Each child_node links once to a lower-numbered cluster, forming a tree.
+        if child_node >= 5 and is_prime(child_node):
+            add_edge((child_node // 4, 5), (child_node, 8))
             irregular_links += 1
         else:
-            add_edge((child // 2, 4), (child, 1))
+            add_edge((child_node // 2, 4), (child_node, 1))
 
     return graph, irregular_links
-
-
 
 
 def main() -> None:
