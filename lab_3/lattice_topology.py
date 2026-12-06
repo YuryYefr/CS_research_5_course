@@ -3,7 +3,7 @@
 from argparse import ArgumentParser
 from math import isqrt
 
-from helpers import shortest_path_metrics
+from helpers import shortest_path_metrics, ADJACENCY, NODE
 
 GRID_SIZES = ((3, 3), (7, 7), (10, 11))
 MAX_NODES = 1000
@@ -23,9 +23,6 @@ LEFT_PORT, RIGHT_PORT = 1, 9
 TOP_PORT, BOTTOM_PORT = 2, 4
 CENTER = 5
 
-Node = tuple[int, int, int]  # Рядок, стовпець, номер вузла в кластері.
-Adjacency = dict[Node, list[Node]]
-
 
 def is_prime(number: int) -> bool:
     return number >= 2 and all(
@@ -33,19 +30,19 @@ def is_prime(number: int) -> bool:
     )
 
 
-def build_topology(rows: int, columns: int, *, shortcuts: bool = True) -> Adjacency:
+def build_topology(rows: int, columns: int, *, shortcuts: bool = True) -> ADJACENCY:
     """Побудувати неорієнтований граф решітки з відкритими межами."""
     if rows < 1 or columns < 1:
         raise ValueError("Кількість рядків і стовпців має бути додатною")
 
-    graph: Adjacency = {
+    graph: ADJACENCY = {
         (row, column, node): []
         for row in range(1, rows + 1)
         for column in range(1, columns + 1)
         for node in CLUSTER_NODES
     }
 
-    def add_edge(first: Node, second: Node) -> None:
+    def add_edge(first: NODE, second: NODE) -> None:
         graph[first].append(second)
         graph[second].append(first)
 
